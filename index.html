@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="EveryTask is a simple, privacy-first workspace for everyday files, spreadsheets, text and business documents.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#101828"><meta name="application-name" content="EveryTask"><meta property="og:title" content="EveryTask — Everyday work, in one place"><meta property="og:description" content="A lightweight browser-based toolkit for spreadsheets, text and business documents."><meta property="og:type" content="website"><link rel="manifest" href="manifest.webmanifest">
+<title>EveryTask — Everyday work, in one place</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e5e9f0;--brand:#315efb;--soft:#edf2ff;--ok:#087443;--warn:#9a6700}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:#101828;color:#fff;padding:18px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.5px}.logo span{color:#9eb4ff}
+header small{color:#cbd5e1}main{max-width:1120px;margin:28px auto;padding:0 16px}
+.hero{padding:26px 0 22px}.eyebrow{color:var(--brand);font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-1.6px;margin:8px 0 12px}.lead{font-size:17px;color:var(--muted);max-width:680px;margin:0}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px;margin-top:24px}
+nav,.workspace,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px}
+nav{padding:12px;height:max-content;position:sticky;top:12px}
+.navbtn{width:100%;border:1px solid var(--line);background:#f8fafc;text-align:left;padding:12px;border-radius:10px;color:#344054;font-weight:700;cursor:pointer;min-height:44px}
+.navbtn.active,.navbtn:hover{background:var(--soft);border-color:#a9baff;color:var(--brand)}
+.workspace{padding:22px;min-height:540px}.toolhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+h2{margin:0;font-size:23px;letter-spacing:-.5px}.sub{color:var(--muted);margin:5px 0 0}
+.pill{font-size:12px;background:#eef2f6;color:#475467;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff;cursor:pointer;text-align:left}
+.tile:hover{border-color:#a9baff;background:#fbfcff}.tile b{display:block;margin:5px 0}.tile span{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px;color:#344054}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #d0d5dd;border-radius:9px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+button.primary,button.secondary{border:0;border-radius:9px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+.primary{background:var(--brand);color:white}.secondary{background:#eef2f6;color:#344054}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{margin-top:14px;padding:13px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);overflow:auto}
+.note{font-size:13px;color:var(--muted);margin-top:12px}.success{color:var(--ok);font-weight:700}.warning{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;white-space:nowrap}
+.hidden{display:none!important}.footer{color:var(--muted);font-size:12px;margin:22px 0 35px}
+.kpi{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.kpi span{background:#f2f4f7;padding:6px 9px;border-radius:8px;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.workspace{padding:16px}.cards{grid-template-columns:1fr}.row{grid-template-columns:1fr}header{padding:14px 16px}}
+.installbar{display:flex;justify-content:flex-end;margin:8px 0}.installbar button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:9px;font-weight:700}@media(max-width:420px){nav{grid-template-columns:1fr 1fr}.navbtn{font-size:13px;padding:10px 8px}}
+@media print{body *{visibility:hidden!important}#docResult,#docResult *{visibility:visible!important}#docResult{position:absolute;left:0;top:0;width:100%;border:0;background:#fff;margin:0;padding:0}#docResult #printArea{display:block!important}header,nav,button,.hero,.footer{display:none!important}}</style>
+</head>
+<body>
+<header><div class="logo">Every<span>Task</span></div><small>Everyday work, in one place</small></header>
+<main>
+<div class="installbar"><button id="installApp" class="hidden" type="button">Install EveryTask</button></div>
+<section class="hero"><div class="eyebrow">A practical workbench</div><h1>Get everyday work done.<br>Without the busywork.</h1><p class="lead">Clean spreadsheets, compare files, prepare simple business documents and tidy text — in one lightweight workspace.</p></section>
+<div class="layout">
+<nav aria-label="Tools">
+<button class="navbtn active" data-page="home">⌂ Overview</button>
+<button class="navbtn" data-page="compare">⇄ Compare CSV files</button>
+<button class="navbtn" data-page="clean">▤ Clean a CSV</button>
+<button class="navbtn" data-page="text">T Text tools</button>
+<button class="navbtn" data-page="invoice">▧ Quote / invoice</button>
+<button class="navbtn" data-page="convert">⇢ CSV to JSON</button>
+<button class="navbtn" data-page="duplicates">◎ Find duplicates</button>
+<button class="navbtn" data-page="diff">≠ Text difference</button><button class="navbtn" data-page="privacy">Privacy</button><button class="navbtn" data-page="terms">Terms</button><button class="navbtn" data-page="faq">FAQ</button>
+</nav>
+<section class="workspace">
+<div id="home" class="page">
+<div class="toolhead"><div><h2>Your everyday toolkit</h2><p class="sub">Choose a task. Your files stay in this browser for these tools.</p></div><span class="pill">Free preview</span></div>
+<div class="cards">
+<button class="tile" data-go="compare">⇄ <b>Compare two CSV files</b><span>Find changed, new and missing records.</span></button>
+<button class="tile" data-go="clean">▤ <b>Clean spreadsheet data</b><span>Trim spaces, remove blank rows and duplicates.</span></button>
+<button class="tile" data-go="text">T <b>Text utilities</b><span>Count words, tidy spacing and change case.</span></button>
+<button class="tile" data-go="invoice">▧ <b>Quote / invoice builder</b><span>Create a printable basic document.</span></button>
+<button class="tile" data-go="convert">⇢ <b>CSV to JSON</b><span>Convert spreadsheet rows into structured JSON.</span></button>
+<button class="tile" data-go="duplicates">◎ <b>Find duplicate rows</b><span>Detect repeated records in a spreadsheet.</span></button>
+<button class="tile" data-go="diff">≠ <b>Text difference</b><span>Compare two text versions line by line.</span></button>
+</div>
+<div class="result"><b>Privacy by design</b><p class="note">This preview processes data in your browser. It does not upload files or save your work to an account. Do not use it as a tax, legal or accounting system.</p></div>
+</div>
+
+<div id="compare" class="page hidden">
+<div class="toolhead"><div><h2>Compare CSV files</h2><p class="sub">Compare records using a key column and review what changed.</p></div><span class="pill">Local processing</span></div>
+<div class="row"><div><label>Older CSV</label><input type="file" id="oldFile" accept=".csv,.txt"></div><div><label>Newer CSV</label><input type="file" id="newFile" accept=".csv,.txt"></div></div>
+<div class="row"><div><label>Key column (in both files)</label><input id="keyCol" value="SKU" placeholder="e.g. SKU"></div><div><label>Compare columns (comma-separated, blank = all)</label><input id="compareCols" placeholder="Quantity,Price,Status"></div></div>
+<button class="primary" id="runCompare">Compare files</button><button class="secondary" id="demoCompare">Load demo comparison</button>
+<div id="compareResult" class="result">Choose two files or load demo data.</div>
+</div>
+
+<div id="clean" class="page hidden">
+<div class="toolhead"><div><h2>Clean a CSV</h2><p class="sub">Remove empty rows, trim cell spaces and optionally remove exact duplicate rows.</p></div><span class="pill">Local processing</span></div>
+<label>CSV file</label><input type="file" id="cleanFile" accept=".csv,.txt">
+<label><input type="checkbox" id="removeDup" checked style="width:auto"> Remove exact duplicate rows</label>
+<button class="primary" id="runClean">Clean and download CSV</button>
+<div id="cleanResult" class="result">Your original file is never modified.</div>
+</div>
+
+<div id="text" class="page hidden">
+<div class="toolhead"><div><h2>Text tools</h2><p class="sub">Quick cleanup for notes, lists, and copied text.</p></div><span class="pill">Local processing</span></div>
+<label>Paste or type text</label><textarea id="textInput" placeholder="Paste your text here..."></textarea>
+<div class="kpi" id="textStats"><span>0 words</span><span>0 characters</span></div>
+<div class="row"><button class="secondary" id="trimText">Fix extra spaces</button><button class="secondary" id="upperText">UPPERCASE</button></div>
+<div class="row"><button class="secondary" id="lowerText">lowercase</button><button class="secondary" id="copyText">Copy text</button></div>
+<div id="textMsg" class="note"></div>
+</div>
+
+<div id="invoice" class="page hidden">
+<div class="toolhead"><div><h2>Quote / invoice builder</h2><p class="sub">Create a simple printable document. Not a tax-compliant invoice generator.</p></div><span class="pill">Local processing</span></div>
+<div class="row"><div><label>Business / sender</label><input id="sender" placeholder="Your business name"></div><div><label>Customer</label><input id="customer" placeholder="Customer name"></div></div>
+<div class="row"><div><label>Document title</label><select id="docType"><option>Quote</option><option>Invoice</option></select></div><div><label>Currency</label><select id="currency"><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>JOD</option></select></div></div>
+<label>Items — one per line: description, quantity, unit price</label><textarea id="items" placeholder="Website setup,1,150&#10;Monthly support,2,30"></textarea>
+<button class="primary" id="previewDoc">Preview document</button><button class="secondary" id="printDoc">Print / Save as PDF</button>
+<div id="docResult" class="result">Enter details and preview.</div>
+</div>
+
+<div id="convert" class="page hidden">
+<div class="toolhead"><div><h2>CSV to JSON</h2><p class="sub">Convert a CSV file into a JSON array. Runs locally in your browser.</p></div><span class="pill">Local processing</span></div>
+<label>CSV file</label><input type="file" id="jsonFile" accept=".csv,.txt">
+<button class="primary" id="convertJSON">Convert and download JSON</button><div id="jsonResult" class="result">Choose a CSV file to convert.</div>
+</div>
+<div id="duplicates" class="page hidden">
+<div class="toolhead"><div><h2>Find duplicate rows</h2><p class="sub">Find repeated records using all columns or one selected column.</p></div><span class="pill">Local processing</span></div>
+<label>CSV file</label><input type="file" id="dupFile" accept=".csv,.txt">
+<label>Match by column (leave blank to compare whole rows)</label><input id="dupColumn" placeholder="e.g. Email or SKU">
+<button class="primary" id="findDuplicates">Find duplicates</button><div id="dupResult" class="result">Choose a CSV file to scan.</div>
+</div>
+<div id="diff" class="page hidden">
+<div class="toolhead"><div><h2>Text difference</h2><p class="sub">Compare two text versions and see added, removed and unchanged lines.</p></div><span class="pill">Local processing</span></div>
+<div class="row"><div><label>Original text</label><textarea id="diffA" placeholder="Paste original text..."></textarea></div><div><label>Updated text</label><textarea id="diffB" placeholder="Paste updated text..."></textarea></div></div>
+<button class="primary" id="runDiff">Compare text</button><div id="diffResult" class="result">Paste two versions to compare.</div>
+</div>
+<div id="privacy" class="page hidden"><div class="toolhead"><div><h2>Privacy notice</h2><p class="sub">How this browser-only preview handles information.</p></div></div><h3>Files and text</h3><p>Files and text entered into tools are processed in your browser. This preview does not upload them to an EveryTask server because no server is connected.</p><h3>Local device</h3><p>Do not enter confidential, health, payment-card, or identity information. Clear browser data on shared devices.</p><h3>Third parties</h3><p>No analytics, advertising, account, or payment provider is connected in this preview.</p><h3>Contact</h3><p>A support mailbox has not yet been configured.</p></div>
+<div id="terms" class="page hidden"><div class="toolhead"><div><h2>Terms of use</h2><p class="sub">Preview terms — legal review is required before commercial launch.</p></div></div><p>EveryTask is an experimental utility preview. You are responsible for checking outputs before relying on them.</p><ul><li>Use only data you are authorized to process.</li><li>Keep backups of original files.</li><li>Outputs may contain errors; verify calculations and documents independently.</li><li>This preview is provided without guarantees of uninterrupted availability or fitness for a particular purpose.</li></ul><p><b>Commercial status:</b> no paid plan, subscription, refund process, or service-level commitment is active.</p></div>
+<div id="faq" class="page hidden"><div class="toolhead"><div><h2>Frequently asked questions</h2><p class="sub">About this preview.</p></div></div><h3>Are files uploaded?</h3><p>No. Tools process files locally in the browser.</p><h3>Does it save projects online?</h3><p>No. Accounts and cloud storage are not connected. Download results and keep backups.</p><h3>Can I issue tax invoices?</h3><p>No. The builder creates a basic printable document and is not certified tax/accounting software.</p><h3>Are subscriptions available?</h3><p>No payments are collected in this preview.</p></div>
+</section></div>
+<div class="footer">EveryTask V6 preview • Browser-only tools. No account, backend, payment processing or cloud storage is connected. Verify all outputs before use.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===page));}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+function parseCSV(s){
+ s=String(s??'').replace(/^\uFEFF/,'');
+ const candidates=[',',';','\t'];
+ function countOutsideQuotes(line,delim){let q=false,n=0;for(let i=0;i<line.length;i++){if(line[i]==='"'&&q&&line[i+1]==='"'){i++;continue}if(line[i]==='"')q=!q;else if(line[i]===delim&&!q)n++}return n}
+ const first=(s.split(/\r?\n/,1)[0]||'');
+ const delim=candidates.sort((a,b)=>countOutsideQuotes(first,b)-countOutsideQuotes(first,a))[0];
+ let rows=[],row=[],cell='',q=false;
+ for(let i=0;i<s.length;i++){let c=s[i],n=s[i+1];if(c==='"'&&q&&n==='"'){cell+='"';i++}else if(c==='"'){q=!q}else if(c===delim&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);row=[];cell=''}else cell+=c}
+ row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);
+ if(q)throw Error('CSV contains an unclosed quoted field. Check the source file.');
+ if(rows.length){const width=rows[0].length;for(let i=1;i<rows.length;i++){while(rows[i].length<width)rows[i].push('');}}
+ return rows;
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function download(name,content){let type=name.toLowerCase().endsWith('.json')?'application/json;charset=utf-8':'text/csv;charset=utf-8',a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function csvOut(rows){return rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+async function readFile(id){let f=$(id).files[0];if(!f)throw Error('Choose a CSV file first.');return parseCSV(await f.text())}
+function table(rows){return '<table><tbody>'+rows.map((r,i)=>'<tr>'+r.map(c=>i===0?'<th>'+esc(c)+'</th>':'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+async function compareData(a,b){
+ if(a.length<1||b.length<1)throw Error('Both files need a header row.');
+ let ah=a[0].map(x=>x.trim()),bh=b[0].map(x=>x.trim()),key=$('keyCol').value.trim();
+ let ai=ah.indexOf(key),bi=bh.indexOf(key);if(ai<0||bi<0)throw Error('Key column must exist in both files.');
+ let requested=$('compareCols').value.split(',').map(x=>x.trim()).filter(Boolean);
+ let cols=requested.length?requested:ah.filter(x=>x!==key&&bh.includes(x));
+ let pairs=cols.map(c=>[c,ah.indexOf(c),bh.indexOf(c)]).filter(x=>x[1]>=0&&x[2]>=0);
+ let map=new Map();for(let r of a.slice(1)){let k=(r[ai]||'').trim();if(k){if(map.has(k))throw Error('Duplicate key in older file: '+k+'. Clean duplicates or choose a unique key before comparing.');map.set(k,r)}}
+ let seen=new Set(),out=[['Key','Status','Changed columns','Older values','Newer values']];
+ for(let r of b.slice(1)){let k=(r[bi]||'').trim();if(!k)continue;if(seen.has(k))throw Error('Duplicate key in newer file: '+k+'. Clean duplicates or choose a unique key before comparing.');seen.add(k);let old=map.get(k);if(!old){out.push([k,'NEW','','', '']);continue}
+ let changed=[];for(let [c,x,y] of pairs)if((old[x]||'').trim()!==(r[y]||'').trim())changed.push(c);
+ if(changed.length)out.push([k,'CHANGED',changed.join('; '),pairs.filter(p=>changed.includes(p[0])).map(p=>p[0]+': '+(old[p[1]]||'')).join(' | '),pairs.filter(p=>changed.includes(p[0])).map(p=>p[0]+': '+(r[p[2]]||'')).join(' | ')]);
+ map.delete(k);
+ }
+ for(let [k] of map)out.push([k,'MISSING','','','']);
+ return out;
+}
+$('runCompare').onclick=async()=>{try{let rows=await compareData(await readFile('oldFile'),await readFile('newFile'));$('compareResult').innerHTML='<div class="kpi"><span>'+Math.max(0,rows.length-1)+' findings</span></div>'+table(rows)+'<button class="secondary" id="dlCompare">Download comparison CSV</button>'; $('dlCompare').onclick=()=>download('everytask-comparison.csv',csvOut(rows));}catch(e){$('compareResult').textContent=e.message}};
+$('demoCompare').onclick=async()=>{let a=parseCSV('SKU,Quantity,Price\nA-100,10,12\nB-200,4,8\nC-300,7,5'),b=parseCSV('Price,SKU,Quantity\n12,A-100,8\n8,B-200,4\n9,D-400,3');let old=$('keyCol').value;$('keyCol').value='SKU';let rows=await compareData(a,b);$('keyCol').value=old||'SKU';$('compareResult').innerHTML=table(rows)+'<button class="secondary" id="dlCompare">Download comparison CSV</button>';$('dlCompare').onclick=()=>download('everytask-demo-comparison.csv',csvOut(rows));};
+$('runClean').onclick=async()=>{try{let rows=await readFile('cleanFile'),header=rows.shift()||[],seen=new Set(),out=[header],removed=0;for(let r of rows){let clean=r.map(x=>x.trim());if(clean.every(x=>!x)){removed++;continue}let sig=JSON.stringify(clean);if($('removeDup').checked&&seen.has(sig)){removed++;continue}seen.add(sig);out.push(clean)}download('everytask-cleaned.csv',csvOut(out));$('cleanResult').innerHTML='<span class="success">Cleaned file downloaded.</span><p>'+out.length+' rows kept; '+removed+' blank/duplicate rows removed.</p>'}catch(e){$('cleanResult').textContent=e.message}};
+function updateStats(){let s=$('textInput').value;let words=s.trim()?s.trim().split(/\s+/).length:0;$('textStats').innerHTML='<span>'+words+' words</span><span>'+s.length+' characters</span>'}
+$('textInput').oninput=updateStats;$('trimText').onclick=()=>{$('textInput').value=$('textInput').value.replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim();updateStats()};$('upperText').onclick=()=>{$('textInput').value=$('textInput').value.toUpperCase();updateStats()};$('lowerText').onclick=()=>{$('textInput').value=$('textInput').value.toLowerCase();updateStats()};$('copyText').onclick=async()=>{try{await navigator.clipboard.writeText($('textInput').value);$('textMsg').textContent='Copied.'}catch(e){$('textMsg').textContent='Clipboard permission unavailable; select and copy the text manually.'}};
+function buildDoc(){let rows=parseCSV($('items').value),items=rows.filter(r=>r.some(v=>v.trim())).map((p,i)=>{if(p.length<3)throw Error('Each item needs: description, quantity, unit price (line '+(i+1)+').');let q=Number(p[p.length-2]),u=Number(p[p.length-1]);if(!p[0].trim()||!Number.isFinite(q)||!Number.isFinite(u)||q<=0||u<0)throw Error('Check the description, quantity and unit price on item '+(i+1)+'. Quantity must be above 0 and price cannot be negative.');return {d:p.slice(0,-2).join(','),q,u}});if(!items.length)throw Error('Add at least one item.');let total=items.reduce((s,x)=>s+x.q*x.u,0),cur=$('currency').value;return '<div id="printArea"><h2>'+esc($('docType').value)+'</h2><p><b>From:</b> '+esc($('sender').value)+'<br><b>To:</b> '+esc($('customer').value)+'</p><table><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>'+items.map(x=>'<tr><td>'+esc(x.d)+'</td><td>'+x.q+'</td><td>'+x.u.toFixed(2)+' '+cur+'</td><td>'+(x.q*x.u).toFixed(2)+' '+cur+'</td></tr>').join('')+'</table><h3>Total: '+total.toFixed(2)+' '+cur+'</h3><p style="color:#667085">Basic estimate only. Confirm tax, legal requirements, payment terms and business details before issuing.</p></div>'}
+$('previewDoc').onclick=()=>{try{$('docResult').innerHTML=buildDoc()}catch(e){$('docResult').textContent=e.message}};$('printDoc').onclick=()=>{try{$('docResult').innerHTML=buildDoc();window.print()}catch(e){$('docResult').textContent=e.message}};
+$('convertJSON').onclick=async()=>{try{let rows=await readFile('jsonFile');if(!rows.length)throw Error('The file is empty.');let heads=rows[0].map((h,i)=>h.trim()||'column_'+(i+1));let data=rows.slice(1).map(r=>Object.fromEntries(heads.map((h,i)=>[h,r[i]??''])));let json=JSON.stringify(data,null,2);download('everytask-data.json',json);$('jsonResult').textContent=data.length+' records converted. JSON download started.'}catch(e){$('jsonResult').textContent=e.message}};
+$('findDuplicates').onclick=async()=>{try{let rows=await readFile('dupFile');if(!rows.length)throw Error('The file is empty.');let headers=rows[0],col=$('dupColumn').value.trim(),idx=col?headers.indexOf(col):-1;if(col&&idx<0)throw Error('That column was not found in the header.');let counts=new Map();for(let r of rows.slice(1)){let k=idx>=0?(r[idx]||'').trim():JSON.stringify(r);if(k)counts.set(k,(counts.get(k)||0)+1)}let repeated=[...counts].filter(x=>x[1]>1);$('dupResult').innerHTML='<b>'+repeated.length+' duplicate values/groups found</b><p class="note">Rows scanned: '+(rows.length-1)+'. This tool reports repeated keys or exact repeated rows.</p>'+(repeated.length?table([['Repeated value','Occurrences'],...repeated.map(x=>[x[0],x[1]])]):'<p>No duplicates found.</p>')}catch(e){$('dupResult').textContent=e.message}};
+$('runDiff').onclick=()=>{let a=$('diffA').value.split(/\r?\n/),b=$('diffB').value.split(/\r?\n/),setA=new Set(a),setB=new Set(b),out=[['Status','Line']];for(let x of a)if(!setB.has(x))out.push(['REMOVED',x]);for(let x of b)if(!setA.has(x))out.push(['ADDED',x]);for(let x of a)if(setB.has(x))out.push(['UNCHANGED',x]);$('diffResult').innerHTML='<div class="kpi"><span>'+out.filter(x=>x[0]==='ADDED').length+' added</span><span>'+out.filter(x=>x[0]==='REMOVED').length+' removed</span><span>'+out.filter(x=>x[0]==='UNCHANGED').length+' unchanged</span></div>'+table(out)};
+let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').classList.remove('hidden')});$('installApp').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').classList.add('hidden')};if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+
+<section id="workspace-note" style="max-width:1100px;margin:24px auto;padding:18px;border:1px solid #d9dee8;border-radius:16px;background:#fff;color:#263248">
+  <h2 style="margin:0 0 8px">Your private workspace</h2>
+  <p style="margin:0;line-height:1.65">EveryTask processes the selected files in your browser. This preview does not upload files or provide cloud sync, user accounts, or paid subscriptions. Keep a copy of important outputs on your device.</p>
+</section>
+
+</body></html>
