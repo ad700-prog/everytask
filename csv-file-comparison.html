@@ -1,1 +1,520 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compare CSV Files Online — EveryTask</title><meta name="description" content="Compare two CSV files in your browser. Find added, missing, and changed records using a key column. No file upload to a server in this preview."><meta name="robots" content="index,follow"><style>body{font:16px/1.7 system-ui,sans-serif;max-width:850px;margin:40px auto;padding:0 20px;color:#172033}a{color:#315bd6}header,footer{padding:14px 0;border-bottom:1px solid #ddd}footer{border-top:1px solid #ddd;border-bottom:0;margin-top:40px}</style></head><body><header><a href="index.html"><strong>EveryTask</strong></a> — Everyday work, in one place</header><main><h1>Compare CSV files online</h1><p>EveryTask helps you compare two CSV exports and identify records that are new, missing, or changed. Choose a matching key column, run the comparison, and export a report for review.</p><h2>Common uses</h2><ul><li>Compare weekly or monthly data exports.</li><li>Check product, customer, or inventory changes.</li><li>Review changed values before updating another system.</li></ul><h2>How it works</h2><ol><li>Choose the older CSV file.</li><li>Choose the newer CSV file.</li><li>Select the unique key column and run the comparison.</li><li>Review and download the results.</li></ol><p><strong>Privacy:</strong> This browser preview processes files locally. It does not provide cloud storage or accounts.</p><p><a href="index.html#compare">Open the CSV comparison tool</a></p></main><footer>EveryTask browser preview · Replace canonical URLs and add verified business/contact details before public launch.</footer></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Compare CSV files online. Find added, removed, modified and unchanged records with EveryTask.">
+<link rel="canonical" href="https://everytask-v6.a3mall557700.workers.dev/csv-file-comparison.html">
+<title>CSV File Comparison — EveryTask</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--line:#2a3a50;--text:#edf3fb;--muted:#9aabc1;--blue:#76adff;--green:#45d6a0;--red:#ff7777;--yellow:#f5c65e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,Arial,sans-serif}
+header,main,footer{width:min(1100px,94%);margin:auto}
+header{padding:25px 0 12px}
+.brand{font-weight:900;letter-spacing:2px;color:var(--blue)}
+h1{font-size:clamp(27px,5vw,38px);margin:8px 0}
+h2{font-size:20px;margin:0 0 15px}
+p{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+label{display:block;font-weight:700;margin-bottom:7px}
+input,select,button{font:inherit}
+input[type=file],select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1627;color:var(--text)}
+button{border:0;border-radius:10px;padding:12px 17px;background:var(--blue);color:#071426;font-weight:800;cursor:pointer}
+button.secondary{background:#2a3a50;color:var(--text)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.note{font-size:13px}
+.status{padding:12px;background:#0b1627;border-radius:10px;margin-top:15px;overflow-wrap:anywhere;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
+.stat{padding:13px;background:#0b1627;border:1px solid var(--line);border-radius:12px}
+.stat strong{display:block;font-size:25px}
+.stat small{color:var(--muted)}
+.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);background:var(--panel);position:sticky;top:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:12px/1.5 monospace}
+.tag{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}
+.ADDED{background:#123c31;color:#6ce4b0}
+.REMOVED{background:#482327;color:#ff9999}
+.MODIFIED{background:#493a19;color:#ffdb80}
+.UNCHANGED{background:#26364d;color:#c2d4eb}
+.hidden{display:none}
+footer{padding:20px 0 35px;border-top:1px solid var(--line);font-size:13px}
+a{color:var(--blue)}
+.progress{height:6px;background:#26364d;border-radius:10px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;width:0;background:var(--blue);transition:width .15s}
+@media(max-width:600px){.panel{padding:14px}.actions{display:grid}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">EVERYTASK</div>
+ <h1>CSV File Comparison</h1>
+ <p>Compare two CSV files and discover every change.</p>
+</header>
+
+<main>
+<section class="panel">
+ <h2>Select your files</h2>
+ <div class="grid">
+  <div>
+   <label for="fileA">Original CSV file</label>
+   <input id="fileA" type="file" accept=".csv,text/csv">
+  </div>
+  <div>
+   <label for="fileB">New CSV file</label>
+   <input id="fileB" type="file" accept=".csv,text/csv">
+  </div>
+ </div>
+ <p class="note">Maximum file size: 10 MB each. Files are processed locally in your browser.</p>
+ <div class="grid">
+  <div>
+   <label for="delimiter">CSV separator</label>
+   <select id="delimiter">
+    <option value="auto">Automatic detection</option>
+    <option value=",">Comma (,)</option>
+    <option value=";">Semicolon (;)</option>
+    <option value="tab">Tab</option>
+   </select>
+  </div>
+  <div>
+   <label for="keyColumn">Match records using</label>
+   <select id="keyColumn">
+    <option value="">Compare complete rows</option>
+   </select>
+  </div>
+ </div>
+ <div class="actions">
+  <button id="compareBtn">Compare files</button>
+  <button class="secondary" id="demoBtn">Load demo</button>
+  <button class="secondary" id="resetBtn">Reset</button>
+ </div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div id="status" class="status" role="status" aria-live="polite">Choose two CSV files to begin.</div>
+</section>
+
+<section id="results" class="hidden">
+ <div class="panel">
+  <h2>Comparison summary</h2>
+  <div class="stats">
+   <div class="stat"><strong id="total">0</strong><small>Total records</small></div>
+   <div class="stat"><strong class="green" id="added">0</strong><small>Added</small></div>
+   <div class="stat"><strong class="red" id="removed">0</strong><small>Removed</small></div>
+   <div class="stat"><strong class="yellow" id="modified">0</strong><small>Modified</small></div>
+   <div class="stat"><strong id="unchanged">0</strong><small>Unchanged</small></div>
+  </div>
+  <div class="actions">
+   <button id="downloadBtn">Download CSV report</button>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Detailed results</h2>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Status</th>
+      <th>Match key</th>
+      <th>Changed columns</th>
+      <th>Original values</th>
+      <th>New values</th>
+     </tr>
+    </thead>
+    <tbody id="resultBody"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p>EveryTask — Free browser-based tools.</p>
+ <p>Your selected files are processed locally and are not uploaded to a server.</p>
+ <a href="index.html">Home</a>
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const MAX_SIZE = 10 * 1024 * 1024;
+const CHUNK_SIZE = 64 * 1024;
+let report = [];
+let headers = [];
+let running = false;
+
+function status(message) {
+ $("status").textContent = message;
+}
+
+function progress(value) {
+ $("progressBar").style.width = Math.max(0,Math.min(100,value)) + "%";
+}
+
+function detectDelimiter(text) {
+ const first = text.split(/\r?\n/).find(x=>x.trim()) || "";
+ const options = [",",";","\t"];
+ let best = ",", max = -1;
+ for (const d of options) {
+  let count=0, quoted=false;
+  for(let i=0;i<first.length;i++){
+   const c=first[i];
+   if(c==='"'){
+    if(quoted && first[i+1]==='"'){i++;continue;}
+    quoted=!quoted;
+   } else if(c===d && !quoted) count++;
+  }
+  if(count>max){max=count;best=d;}
+ }
+ return best;
+}
+
+function parseCSV(text, delimiter) {
+ text=text.replace(/^\uFEFF/,"");
+ const rows=[];
+ let row=[],field="",quoted=false,afterQuote=false;
+
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+
+  if(quoted){
+   if(c==='"'){
+    if(text[i+1]==='"'){field+='"';i++;}
+    else {quoted=false;afterQuote=true;}
+   } else field+=c;
+   continue;
+  }
+
+  if(afterQuote){
+   if(c===delimiter){row.push(field);field="";afterQuote=false;continue;}
+   if(c==="\n"||c==="\r"){
+    row.push(field);rows.push(row);row=[];field="";afterQuote=false;
+    if(c==="\r"&&text[i+1]==="\n")i++;
+    continue;
+   }
+   if(c===" "||c==="\t")continue;
+   throw Error("Unexpected character after a quoted field.");
+  }
+
+  if(c==='"'){
+   if(field.length!==0)throw Error("Unexpected quote inside an unquoted field.");
+   quoted=true;
+  } else if(c===delimiter){
+   row.push(field);field="";
+  } else if(c==="\n"||c==="\r"){
+   row.push(field);rows.push(row);row=[];field="";
+   if(c==="\r"&&text[i+1]==="\n")i++;
+  } else field+=c;
+ }
+
+ if(quoted)throw Error("A quoted CSV field was not closed.");
+ if(afterQuote||field.length||row.length){
+  row.push(field);rows.push(row);
+ }
+
+ while(rows.length&&rows[rows.length-1].every(v=>v.trim()===""))rows.pop();
+ return rows;
+}
+
+async function parseFile(file, label) {
+ if(!file)throw Error("Please select both CSV files.");
+ if(file.size>MAX_SIZE)throw Error(file.name+" exceeds the 10 MB limit.");
+ if(file.size===0)throw Error(file.name+" is empty.");
+
+ const reader=file.stream().getReader();
+ const decoder=new TextDecoder("utf-8",{fatal:false});
+ let text="",loaded=0;
+ while(true){
+  const part=await reader.read();
+  if(part.done)break;
+  text+=decoder.decode(part.value,{stream:true});
+  loaded+=part.value.length;
+  status("Reading "+label+": "+Math.round(loaded/file.size*100)+"%");
+  await new Promise(resolve=>setTimeout(resolve,0));
+ }
+ text+=decoder.decode();
+ const selected=$("delimiter").value;
+ const delimiter=selected==="auto"?detectDelimiter(text):(selected==="tab"?"\t":selected);
+ return parseCSV(text,delimiter);
+}
+
+function normalize(data) {
+ if(!data.length)throw Error("The CSV file has no data.");
+
+ const original=data[0].map((v,i)=>v.trim()||"Column_"+(i+1));
+ const seen=new Map();
+ const names=original.map(name=>{
+  const count=seen.get(name)||0;
+  seen.set(name,count+1);
+  return count===0?name:name+"_"+count;
+ });
+
+ const rows=[];
+ let emptyCount=0;
+ for(let i=1;i<data.length;i++){
+  const values=data[i];
+  if(values.every(v=>v.trim()==="")){emptyCount++;continue;}
+  const row={};
+  names.forEach((name,index)=>row[name]=values[index]??"");
+  rows.push(row);
+ }
+ return {headers:names,rows,emptyCount};
+}
+
+function escapeCSV(value) {
+ const s=String(value??"");
+ return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+
+function keyFor(row,columns,key) {
+ if(key)return String(row[key]??"");
+ return JSON.stringify(columns.map(c=>row[c]??""));
+}
+
+function buildReport(oldRows,newRows,columns,key) {
+ const oldMap=new Map(),newMap=new Map();
+
+ function group(rows,map) {
+  rows.forEach((row,index)=>{
+   const k=keyFor(row,columns,key);
+   if(!map.has(k))map.set(k,[]);
+   map.get(k).push({row,index});
+  });
+ }
+
+ group(oldRows,oldMap);
+ group(newRows,newMap);
+
+ const keys=[...new Set([...oldMap.keys(),...newMap.keys()])];
+ const results=[];
+
+ for(let i=0;i<keys.length;i++){
+  const k=keys[i];
+  const oldQueue=oldMap.get(k)||[];
+  const newQueue=newMap.get(k)||[];
+  const pairs=Math.min(oldQueue.length,newQueue.length);
+
+  for(let j=0;j<pairs;j++){
+   const oldRow=oldQueue[j].row;
+   const newRow=newQueue[j].row;
+   const changed=columns.filter(c=>(oldRow[c]??"")!==(newRow[c]??""));
+   results.push({
+    status:changed.length?"MODIFIED":"UNCHANGED",
+    key:k,changed,old:oldRow,now:newRow
+   });
+  }
+
+  for(let j=pairs;j<oldQueue.length;j++){
+   results.push({
+    status:"REMOVED",key:k,changed:[],
+    old:oldQueue[j].row,now:{}
+   });
+  }
+
+  for(let j=pairs;j<newQueue.length;j++){
+   results.push({
+    status:"ADDED",key:k,changed:[],
+    old:{},now:newQueue[j].row
+   });
+  }
+
+  if(i%200===0){
+   progress(50+(i/Math.max(keys.length,1))*45);
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+ }
+ return results;
+}
+
+function updateKeyOptions(cols) {
+ const select=$("keyColumn");
+ select.replaceChildren();
+ const first=document.createElement("option");
+ first.value="";
+ first.textContent="Compare complete rows";
+ select.append(first);
+ cols.forEach(name=>{
+  const option=document.createElement("option");
+  option.value=name;
+  option.textContent=name;
+  select.append(option);
+ });
+}
+
+function renderResults() {
+ const counts={ADDED:0,REMOVED:0,MODIFIED:0,UNCHANGED:0};
+ report.forEach(item=>counts[item.status]++);
+ $("total").textContent=report.length;
+ $("added").textContent=counts.ADDED;
+ $("removed").textContent=counts.REMOVED;
+ $("modified").textContent=counts.MODIFIED;
+ $("unchanged").textContent=counts.UNCHANGED;
+
+ const body=$("resultBody");
+ body.replaceChildren();
+ const fragment=document.createDocumentFragment();
+
+ report.forEach(item=>{
+  const tr=document.createElement("tr");
+  const values=[
+   item.status,
+   item.key,
+   item.changed.join(", ")||"—",
+   JSON.stringify(item.old),
+   JSON.stringify(item.now)
+  ];
+
+  values.forEach((value,index)=>{
+   const td=document.createElement("td");
+   if(index===0){
+    const tag=document.createElement("span");
+    tag.className="tag "+item.status;
+    tag.textContent=value;
+    td.append(tag);
+   }else if(index>=3){
+    const pre=document.createElement("pre");
+    pre.textContent=value;
+    td.append(pre);
+   }else{
+    td.textContent=value;
+   }
+   tr.append(td);
+  });
+  fragment.append(tr);
+ });
+ body.append(fragment);
+ $("results").classList.remove("hidden");
+}
+
+async function compare() {
+ if(running)return;
+ running=true;
+ $("compareBtn").disabled=true;
+ $("results").classList.add("hidden");
+ progress(0);
+
+ try {
+  const fileA=$("fileA").files[0];
+  const fileB=$("fileB").files[0];
+  if(!fileA||!fileB)throw Error("Select both CSV files first.");
+  if(fileA.size>MAX_SIZE||fileB.size>MAX_SIZE)
+   throw Error("Each file must be 10 MB or smaller.");
+
+  const rawA=await parseFile(fileA,"original file");
+  progress(25);
+  const rawB=await parseFile(fileB,"new file");
+  progress(50);
+
+  const A=normalize(rawA);
+  const B=normalize(rawB);
+
+  const common=A.headers.filter(h=>B.headers.includes(h));
+  if(!common.length)throw Error("No matching column names were found.");
+
+  headers=common;
+  updateKeyOptions(common);
+
+  const key=$("keyColumn").value;
+  status("Comparing records...");
+  report=await buildReport(A.rows,B.rows,common,key);
+
+  renderResults();
+  progress(100);
+  status(
+   "Comparison completed. Original records: "+A.rows.length+
+   ". New records: "+B.rows.length+
+   ". Empty rows removed: "+(A.emptyCount+B.emptyCount)+
+   "."
+  );
+ }catch(error){
+  report=[];
+  $("results").classList.add("hidden");
+  status("Error: "+error.message);
+  progress(0);
+ }finally{
+  running=false;
+  $("compareBtn").disabled=false;
+ }
+}
+
+function downloadReport() {
+ if(!report.length){
+  status("There is no report to download.");
+  return;
+ }
+ const rows=[
+  ["Status","Match key","Changed columns","Original values","New values"],
+  ...report.map(r=>[
+   r.status,r.key,r.changed.join("; "),
+   JSON.stringify(r.old),JSON.stringify(r.now)
+  ])
+ ];
+ const content="\uFEFF"+rows.map(r=>r.map(escapeCSV).join(",")).join("\r\n");
+ const blob=new Blob([content],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="everytask-comparison-report.csv";
+ document.body.append(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function loadDemo() {
+ const oldData=[
+  ["id","name","amount"],
+  ["1","Ali","100"],
+  ["2","Sara","200"],
+  ["3","Omar","300"]
+ ];
+ const newData=[
+  ["id","name","amount"],
+  ["1","Ali","100"],
+  ["2","Sara","250"],
+  ["4","Lina","400"]
+ ];
+ const A=normalize(oldData);
+ const B=normalize(newData);
+ headers=A.headers;
+ updateKeyOptions(headers);
+ $("keyColumn").value="id";
+ report=[
+  {status:"UNCHANGED",key:"1",changed:[],old:A.rows[0],now:B.rows[0]},
+  {status:"MODIFIED",key:"2",changed:["amount"],old:A.rows[1],now:B.rows[1]},
+  {status:"REMOVED",key:"3",changed:[],old:A.rows[2],now:{}},
+  {status:"ADDED",key:"4",changed:[],old:{},now:B.rows[2]}
+ ];
+ renderResults();
+ progress(100);
+ status("Demo loaded successfully. Four comparison results are displayed.");
+}
+
+function reset() {
+ $("fileA").value="";
+ $("fileB").value="";
+ $("keyColumn").replaceChildren();
+ const option=document.createElement("option");
+ option.value="";
+ option.textContent="Compare complete rows";
+ $("keyColumn").append(option);
+ report=[];
+ headers=[];
+ $("results").classList.add("hidden");
+ progress(0);
+ status("Choose two CSV files to begin.");
+}
+
+$("compareBtn").addEventListener("click",compare);
+$("downloadBtn").addEventListener("click",downloadReport);
+$("demoBtn").addEventListener("click",loadDemo);
+$("resetBtn").addEventListener("click",reset);
+</script>
+</body>
+</html>
